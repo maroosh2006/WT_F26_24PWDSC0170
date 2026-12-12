@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="Discover and manage upcoming Event Horizon experiences.">
+  <title>Events | Event Horizon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Event Horizon home"><span class="brand-mark" aria-hidden="true">✳</span><span>EVENT<span class="brand-light"> HORIZON</span></span></a>
+    <a class="header-link" href="#events">Explore events <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> MAKE ROOM FOR SOMETHING GREAT</p><h1 id="hero-title">The next great<br>thing is <span>on the calendar.</span></h1><p class="hero-subtitle">Good people. Great plans. Find your next reason to get together.</p><a class="hero-cta" href="#events">See what’s happening <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun">E<br><span>H</span></div><div class="art-star star-one">✳</div><div class="art-star star-two">✳</div><div class="art-label">MAKE IT<br>MEMORABLE</div><div class="art-note">GOOD THINGS<br>ARE GATHERING</div></div>
+      <div class="hero-bottom"><span>CURATED MOMENTS, ALL IN ONE PLACE</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+    <section class="events-section" id="events" aria-labelledby="events-title">
+      <div class="section-heading"><div><p class="eyebrow section-eyebrow">YOUR SOCIAL CALENDAR</p><h2 id="events-title">Find your <span>next thing.</span></h2></div><div class="event-count" aria-live="polite"><span id="event-count">0</span> EVENTS</div></div>
+      <div class="toolbar"><label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search events by name or date</span><input id="search-input" type="search" placeholder="Search events by name or date…" autocomplete="off"><kbd>⌘ K</kbd></label><p class="sort-note">SO GOOD, THEY’RE WORTH PLANNING FOR <span aria-hidden="true">✳</span></p></div>
+      <div id="event-list" class="event-grid" aria-live="polite"></div>
+      <p id="empty-state" class="empty-state" hidden>No events match your search. Try another name or date.</p>
+    </section>
+    <section class="add-section" aria-labelledby="add-title">
+      <div class="add-intro"><p class="eyebrow">HAVE SOMETHING IN MIND?</p><h2 id="add-title">Make it <span>happen.</span></h2><p>Put a plan on the calendar. The good stuff starts when someone makes the first move.</p><div class="add-decoration" aria-hidden="true">✳</div></div>
+      <form id="event-form" class="event-form" novalidate>
+        <div class="form-topline"><span>ADD TO THE CALENDAR</span><span>✳</span></div>
+        <label for="event-name">Event name</label><input id="event-name" name="name" type="text" placeholder="e.g. Rooftop movie night" required maxlength="100">
+        <label for="event-date">Event date</label><input id="event-date" name="date" type="date" required>
+        <label for="event-description">A little about it</label><textarea id="event-description" name="description" rows="3" placeholder="What should people know?" required maxlength="500"></textarea>
+        <p id="form-message" class="form-message" role="alert" aria-live="assertive"></p>
+        <button class="submit-button" type="submit">Add to the calendar <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span>EVENT<span class="brand-light"> HORIZON</span></span></a><p>MADE FOR GOOD TIMES, BY <span class="name-placeholder">YOUR NAME</span> · <span id="current-year">2026</span></p><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
