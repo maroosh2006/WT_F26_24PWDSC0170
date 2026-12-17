@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .video-page { max-width:1240px; margin:0 auto; color:#1a2940; }
+  .video-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:22px; }
+  .video-heading h1 { margin:0; font-size:2rem; font-weight:740; letter-spacing:-.045em; }.video-heading p { margin:5px 0 0; color:#748299; }
+  .video-heading a { color:#47729f; font-size:.82rem; text-decoration:none; }
+  .upload-card,.history-card { background:#fff; border:1px solid #e5eaf0; border-radius:15px; box-shadow:0 8px 28px #223a5609; }
+  .upload-card { padding:25px; }.upload-title { margin:0 0 4px; font-size:1rem; font-weight:700; }.upload-subtitle { margin:0 0 19px; color:#8190a3; font-size:.8rem; }
+  .upload-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+  .field-label { display:block; margin-bottom:7px; color:#4e5e73; font-size:.74rem; font-weight:650; }.field-control { width:100%; height:43px; border:1px solid #dfe5ec; border-radius:8px; padding:0 11px; color:#203048; background:white; font-size:.83rem; }
+  .field-control:focus { outline:0; border-color:#5791c4; box-shadow:0 0 0 3px #5791c41c; }
+  .file-input { grid-column:1/-1; padding:12px; height:auto; background:#f8fafc; }.form-hint { display:block; margin-top:6px; color:#8794a6; font-size:.67rem; line-height:1.5; }
+  .analysis-capabilities { display:flex; flex-wrap:wrap; gap:7px; margin:17px 0; }.capability-chip { border:1px solid #e5ebf1; background:#f7f9fc; color:#63728a; border-radius:99px; padding:6px 9px; font-size:.68rem; font-weight:600; }
+  .upload-submit { border:0; border-radius:8px; background:#286faf; color:#fff; padding:11px 17px; font-size:.8rem; font-weight:700; box-shadow:0 5px 12px #266eac23; }.upload-submit:hover { background:#1f609c; }
+  .calibration-box { grid-column:1/-1; padding:12px 14px; background:#f4f8fb; border:1px solid #e5edf3; border-radius:10px; color:#66788c; font-size:.72rem; line-height:1.5; }.calibration-box strong { color:#3f536b; }
+  .history-card { margin-top:17px; overflow:hidden; }.history-head { padding:17px 20px; border-bottom:1px solid #edf0f4; display:flex; align-items:center; justify-content:space-between; }.history-head h2 { margin:0; font-size:.96rem; font-weight:700; }.history-head span { color:#8a97a8; font-size:.71rem; }
+  .video-table { width:100%; margin:0; border-collapse:collapse; }.video-table th { padding:10px 20px; color:#8693a5; text-align:left; background:#fbfcfd; font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; }.video-table td { padding:13px 20px; border-top:1px solid #eff2f5; color:#3f4e63; font-size:.76rem; }.video-name { color:#202f45; font-weight:650; }.video-time { display:block; color:#98a3b1; font-size:.65rem; margin-top:3px; }.status-chip { display:inline-block; border-radius:99px; padding:5px 9px; font-size:.64rem; font-weight:700; }.status-completed { color:#237851; background:#e8f7ef; }.status-failed { color:#a33e42; background:#fff0f0; }.status-processing,.status-pending { color:#856523; background:#fff7e3; }.view-link { color:#3274b2; font-weight:700; text-decoration:none; }.delete-link { border:0; padding:0; background:none; color:#c24d52; cursor:pointer; font:inherit; font-size:.76rem; font-weight:700; }.delete-link:hover { color:#9f2f35; text-decoration:underline; }.empty-history { padding:36px 16px; color:#8794a6; text-align:center; font-size:.8rem; }
+  @media(max-width:720px) { .video-page { padding:0 2px; }.video-heading h1 { font-size:1.6rem; }.upload-grid { grid-template-columns:1fr 1fr; }.upload-card { padding:18px; }.video-table th,.video-table td { padding:10px; }.video-table th:nth-child(3),.video-table td:nth-child(3) { display:none; } }
+  @media(max-width:460px) { .upload-grid { grid-template-columns:1fr; }.file-input,.calibration-box { grid-column:auto; }.video-table th:nth-child(2),.video-table td:nth-child(2) { display:none; } }
+</style>
+<main class="video-page">
+  <header class="video-heading"><div><h1>Video analysis</h1><p>Upload traffic footage to detect and count vehicles.</p></div><a href="{{ url_for('dashboard') }}">← Back to dashboard</a></header>
+  <section class="upload-card">
+    <h2 class="upload-title">Analyze a traffic video</h2><p class="upload-subtitle">Supported: MP4, MOV, AVI, MKV, WEBM · Up to 200 MB and 5 minutes</p>
+    <form id="video-upload-form" method="POST" enctype="multipart/form-data">
+      <div class="upload-grid">
+        <div style="grid-column:1/-1"><label class="field-label" for="video-file">Video file</label><input class="field-control file-input" type="file" id="video-file" name="video" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm" required></div>
+        <div><label class="field-label" for="speed-limit">Speed limit (km/h)</label><input class="field-control" type="number" id="speed-limit" name="speed_limit_kmh" min="20" max="200" value="60" required></div>
+        <div><label class="field-label" for="road-distance">Distance between speed lines (m)</label><input class="field-control" type="number" id="road-distance" name="road_distance_m" min="0.1" max="1000" step="0.1" value="20" required></div>
+        <div class="calibration-box"><strong>For speed checks:</strong> the system places two virtual lines at 35% and 70% of the frame in your selected direction. Replace 20 with the real road distance between those points for an accurate speed estimate.</div>
+      </div>
+      <div class="analysis-capabilities"><span class="capability-chip">Vehicle tracking & unique count</span><span class="capability-chip">Car · motorcycle · bus · truck</span><span class="capability-chip">Number plate OCR</span><span class="capability-chip">Calibrated speeding check</span></div>
+      <button class="upload-submit" type="submit">Upload and analyze</button>
+    </form>
+  </section>
+  <section class="history-card">
+    <header class="history-head"><h2>Uploaded videos</h2><span>{{ videos|length }} total</span></header>
+    {% if videos %}<div style="overflow-x:auto"><table class="video-table"><thead><tr><th>Video</th><th>Uploaded</th><th>Vehicles detected</th><th>Status</th><th></th></tr></thead><tbody>
+      {% for video in videos %}<tr><td><span class="video-name">{{ video.filename.split('_', 1)[-1] }}</span><span class="video-time">ID #{{ video.id }}</span></td><td>{{ video.upload_date.strftime('%b %d, %Y · %H:%M') if video.upload_date else '—' }}</td><td>{{ video.analysis.total_vehicles if video.analysis else '—' }}</td><td><span class="status-chip status-{{ video.status }}">{{ video.status|capitalize }}</span></td><td><div style="display:flex;align-items:center;gap:10px"><a class="view-link" href="{{ url_for('video_report', video_id=video.id) }}">View report →</a><form method="post" action="{{ url_for('delete_video', video_id=video.id) }}" onsubmit="return confirm('Is video record ko delete karna hai?');"><button type="submit" class="delete-link">Delete</button></form></div></td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty-history">No videos yet. Upload your first traffic clip above.</div>{% endif %}
+  </section>
+</main>
+<script>
+  document.getElementById("video-upload-form")?.addEventListener("submit", function () {
+    const button = this.querySelector("button[type='submit']");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Uploading and analyzing… Please wait";
+      button.style.opacity = ".72";
+    }
+  });
+</script>
+{% endblock %}

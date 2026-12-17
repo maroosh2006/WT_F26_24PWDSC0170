@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "C:\\Users\\mishf_iyz09\\Desktop\\project web\\traffic_system\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "ef2c53953794a52654f5f8e1dd3288c8a439ffdcc690a4a7438917d3756bf2e7",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block body_class %}traffic-page{% endblock %}
+{% block container_class %}container-fluid p-0 traffic-container{% endblock %}
+{% block head %}
+<style>
+  html,body { min-height:100%; }
+  body.traffic-page { margin:0; background:#0d1724; color:#fff; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .traffic-page .navbar { position:relative; z-index:5; min-height:60px; padding:0 4.2vw; background:#101c2beF!important; border-bottom:1px solid #ffffff13; }
+  .traffic-page .navbar-brand { color:#f2f6fa; font-size:.96rem; letter-spacing:.01em; }
+  .traffic-page .navbar .btn { border-radius:7px; padding:.38rem .75rem; }
+  .traffic-container { width:100%; min-height:calc(100svh - 60px); margin:0; overflow:hidden; }
+  .traffic-fullscreen { position:relative; isolation:isolate; width:100%; min-height:calc(100svh - 60px); height:calc(100svh - 60px); overflow:hidden; background:#243b46; }
+  .traffic-video { position:absolute; z-index:-3; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 52%; background:#35464c; }
+  .traffic-fullscreen:before { content:""; position:absolute; z-index:-2; inset:0; background:linear-gradient(90deg,#0b1625d9 0%,#101d2c99 33%,#101d2c30 68%,#0a14244d 100%),linear-gradient(0deg,#091321ed 0%,#0b172970 23%,transparent 58%,#0b17266b 100%); }
+  .traffic-fullscreen:after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; box-shadow:inset 0 0 140px #08132152; }
+  .traffic-content { min-height:100%; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(26px,5.3vh,62px) clamp(22px,7vw,108px) 28px; }
+  .traffic-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+  .intro { max-width:650px; }
+  .eyebrow { display:flex; align-items:center; gap:10px; color:#d9e5ec; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.16em; }
+  .eyebrow-mark { display:block; width:27px; height:2px; background:#78c8c4; box-shadow:0 0 12px #78c8c488; }
+  .intro h1 { color:#fff; font-size:clamp(2.25rem,5vw,4.35rem); font-weight:650; letter-spacing:-.055em; line-height:1.02; margin:18px 0 14px; text-shadow:0 2px 24px #14202c55; }
+  .intro p { color:#d9e1e8; font-size:clamp(.9rem,1.2vw,1.02rem); margin:0; text-shadow:0 1px 8px #1d2e40; }
+  .location-card { display:flex; align-items:center; gap:12px; padding:12px 15px; border-radius:11px; background:#101d2c9c; border:1px solid #ffffff2b; box-shadow:0 8px 25px #101c2c24; backdrop-filter:blur(12px); }
+  .location-icon { display:grid; place-items:center; width:34px; height:34px; border-radius:9px; color:#94d4ca; background:#7bbdb61c; }.location-icon svg { width:18px; height:18px; }
+  .head-actions { display:flex; align-items:center; gap:10px; }.analyze-link { display:inline-flex; align-items:center; gap:8px; padding:12px 14px; border-radius:10px; background:#e1f0f0; color:#193c4e; text-decoration:none; font-size:.76rem; font-weight:750; transition:background .2s,transform .2s; }.analyze-link:hover { color:#193c4e; background:#fff; transform:translateY(-1px); }
+  .location-label { font-size:.62rem; color:#aab9c8; letter-spacing:.11em; text-transform:uppercase; margin-bottom:3px; }.location-name { font-size:.83rem; color:#f6f8fa; font-weight:650; }
+  .bottom-row { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; }
+  .scene-copy { max-width:420px; padding-bottom:7px; }.scene-copy .kicker { color:#b3c3d0; font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }.scene-copy .subline { color:#fff; font-size:1.1rem; font-weight:550; margin-top:8px; }.scene-copy .credit { color:#b6c2ce; font-size:.69rem; margin-top:7px; }
+  .metrics { display:flex; gap:11px; }
+  .metric-card { width:clamp(180px,19vw,245px); display:flex; align-items:center; gap:13px; padding:16px 18px; border:1px solid #ffffff2b; border-radius:12px; background:#101d2cc4; box-shadow:0 10px 32px #0a152366; backdrop-filter:blur(14px); }
+  .metric-icon { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:11px; background:#8bb6dd1c; color:#a9d0f2; }.metric-icon.warning { color:#ffb1a3; background:#ef887a1e; }.metric-icon svg { width:21px; height:21px; }
+  .metric-label { color:#bbc8d3; font-size:.71rem; font-weight:550; margin:0 0 6px; }.metric-value { color:#fff; font-size:1.75rem; line-height:1; letter-spacing:-.04em; font-weight:700; margin:0; }
+  .video-badge { position:absolute; right:clamp(20px,4vw,60px); bottom:27px; display:flex; align-items:center; gap:8px; color:#dce5ed; font-size:.64rem; letter-spacing:.04em; text-shadow:0 1px 5px #111; }
+  .video-badge i { display:block; width:6px; height:6px; border-radius:50%; background:#8ed8c1; box-shadow:0 0 9px #8ed8c1; }
+  @media(max-width:760px) {
+    .traffic-page .navbar { min-height:56px; padding:0 15px; }.traffic-container,.traffic-fullscreen { min-height:calc(100svh - 56px); height:calc(100svh - 56px); }
+    .traffic-fullscreen:before { background:linear-gradient(90deg,#0b1625b8,#101d2c42),linear-gradient(0deg,#091321f2 0%,#0b1726b8 34%,transparent 77%,#0b17266b 100%); }
+    .traffic-content { padding:28px 20px 46px; }.traffic-topline { gap:12px; }.head-actions { align-items:flex-end; flex-direction:column; }.analyze-link { padding:9px 10px; font-size:.67rem; }.location-card { padding:8px; gap:8px; }.location-icon { width:30px;height:30px; }.location-label { font-size:.54rem; }.location-name { font-size:.7rem; }
+    .intro h1 { font-size:clamp(2.25rem,9vw,3.5rem); margin:15px 0 10px; }.intro p { max-width:300px; font-size:.86rem; }.bottom-row { display:block; }.scene-copy { padding:0 0 17px; }.scene-copy .subline { font-size:1rem; }.metrics { width:100%; gap:8px; }.metric-card { width:50%; min-width:0; padding:12px 10px; gap:8px; }.metric-icon { width:34px; height:34px; }.metric-label { font-size:.62rem; }.metric-value { font-size:1.5rem; }.video-badge { display:none; }
+  }
+  @media(max-width:390px) { .traffic-page .navbar { padding:0 10px; }.traffic-page .navbar-brand { font-size:.83rem; }.traffic-page .navbar .btn { padding:.34rem .48rem; font-size:.72rem; }.traffic-content { padding:22px 14px 40px; }.location-card { max-width:132px; }.location-icon { display:none; } }
+  @media(prefers-reduced-motion:reduce) { .traffic-video { display:none; }.traffic-fullscreen { background:linear-gradient(135deg,#1d3946,#273b3e 50%,#344948); } }
+</style>
+{% endblock %}
+{% block content %}
+<main class="traffic-fullscreen">
+  <video class="traffic-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="{{ url_for('static', filename='traffic-road.mp4') }}" type="video/mp4">
+  </video>
+  <div class="traffic-content">
+    <div class="traffic-topline">
+      <div class="intro">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Smart traffic system</div>
+        <h1>Traffic,<br>in motion.</h1>
+        <p>A clear view of vehicles and road activity across your city.</p>
+      </div>
+      <div class="head-actions"><a class="analyze-link" href="{{ url_for('videos') }}">Analyze a video <span aria-hidden="true">↗</span></a><div class="location-card">
+        <span class="location-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><div class="location-label">Videos analyzed</div><div class="location-name">{{ videos_analyzed }} clips</div></div>
+      </div></div>
+    </div>
+    <div class="bottom-row">
+      <div class="scene-copy"><div class="kicker">Road view</div><div class="subline">A closer look at traffic flow.</div><div class="credit">Road footage: Erick Garcia · Pexels</div></div>
+      <section class="metrics" aria-label="Traffic statistics">
+        <article class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.2-6a2 2 0 0 0-2-1.6H8.2a2 2 0 0 0-2 1.6L5 17Z"/><path d="M4 17h16v2H4zM7 9l1-3h8l1 3"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></span><div><p class="metric-label">Vehicles detected</p><p class="metric-value">{{ total_vehicles }}</p></div></article>
+        <article class="metric-card"><span class="metric-icon warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span><div><p class="metric-label">Possible violations</p><p class="metric-value">{{ total_violations }}</p></div></article>
+      </section>
+    </div>
+  </div>
+  <span class="video-badge"><i></i> MOVING ROAD FOOTAGE</span>
+</main>
+{% endblock %}
